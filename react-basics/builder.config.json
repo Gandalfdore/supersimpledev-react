@@ -1,0 +1,6 @@
+{
+  "command": "npm run dev",
+  "serverUrl": "https://builder.io/app/projects/342f717419ea4eb5a6f6eef0e5e01ab4/main",
+  "authenticateProxy": false,
+  "commitMode": "commits"
+}

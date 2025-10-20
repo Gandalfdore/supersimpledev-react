@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>React Basics</title>
+    </head>
+    <body>
+        <h1>React Basics</h1>
+        <div class="js-container"></div>
+
+        <script src="https://unpkg.com/supersimpledev/react.js"></script>
+        <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+        <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+        <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+        <script type="text/babel">
+            const today = dayjs().format('MMMM D');
+            const button = <button>Click me</button>;
+            const paragraph = <p>This is a paragraph</p>
+
+
+            const tshirtPrice = 10;
+            const socksPrice = 5;
+            const productCost = tshirtPrice + socksPrice*2;
+            const shippingCost = 6;
+            const div = (<div>
+                <h1>This is a heading</h1>
+                <p>Today is {today}</p>
+                <p class="js-clock">Hello-clock</p>
+                <button>Good job!</button>
+                <p>My name is John</p>
+                <p> Cotton socks</p>
+                <p> Price: $10</p>
+                <p> Product cost: ${productCost}</p>
+                <p> Shipping cost: ${shippingCost}</p>
+                <p> Total cost: ${productCost + shippingCost}</p>
+                <button>Buy now</button>
+                </div>);
+            
+            const container = document.querySelector('.js-container');
+            const root = ReactDOM.createRoot(container);
+            root.render(div);
+
+            // Wait for the page to render, then create a separate root for just the clock
+            setTimeout(() => {
+                const clockContainer = document.querySelector('.js-clock');
+                const clockRoot = ReactDOM.createRoot(clockContainer);
+
+                function updateClock() {
+                    const currentTime = dayjs().format('HH:mm:ss');
+                    clockRoot.render(<>Current time is {currentTime}</>);
+                }
+
+                // Update the clock initially
+                updateClock();
+
+                // Update only the clock every second
+                setInterval(() => {
+                    updateClock();
+                }, 1000);
+            }, 0);
+        </script>
+    </body>
+</html>

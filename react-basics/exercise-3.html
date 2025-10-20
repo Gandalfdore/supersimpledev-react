@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Exercise 3</title>
+    </head>
+    <body>
+        <h1>Exercise 3</h1>
+        <div class="js-container"></div>
+
+        <script src="https://unpkg.com/supersimpledev/react.js"></script>
+        <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+        <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+        <script type="text/babel">
+
+            function ButtonForClicks() {
+                // Load initial value from localStorage (or default to 0)
+                const [numClicks, setNumClicks] = React.useState(0);
+
+                function countClick() {
+                    setNumClicks(numClicks + 1);
+                };
+
+                const content = numClicks === 0 ? "Click me" : `Clicked ${numClicks} times`;
+
+                return (
+                    <div>
+                        <button onClick={countClick}>{content}</button>
+                    </div>
+                )
+            };
+
+            function ButtonForClicksWithMemory() {
+                // Load initial value from localStorage (or default to 0)
+                const [numClicks, setNumClicks] = React.useState(() => {
+                    const saved = localStorage.getItem('numClicks');
+                    return saved ? Number(saved) : 0;
+                });
+
+                // Save to localStorage whenever numClicks changes
+                React.useEffect(() => {
+                    localStorage.setItem('numClicks', numClicks);
+                }, [numClicks]);
+
+                function countClick() {
+                    setNumClicks(numClicks + 1);
+                };
+
+                return (
+                    <div>
+                        <button onClick={countClick}>Clicked {numClicks} times</button>
+                    </div>
+                )
+            };
+
+            function GlobalButton({globalNumClicks, setGlobalNumClicks}) {
+                function countClick() {
+                    setGlobalNumClicks(globalNumClicks + 1);
+                };
+
+                const content = globalNumClicks === 0 ? "Click me" : `Clicked ${globalNumClicks} times`;
+
+                return (
+                    <div>
+                        <button onClick={countClick}>{content}</button>
+                    </div>
+                )
+            };
+
+            function ResetButton({setGlobalNumClicks}) {
+
+                function resetClick() {
+                    setGlobalNumClicks(0);
+                };
+
+                return (
+                    <div>
+                        <button onClick={resetClick}>Reset</button>
+                    </div>
+                )
+            };
+
+            function TypeAndSeeDiv() {
+                const [inputText, setInputText] = React.useState("");
+
+                function saveInputText(event) {
+                    setInputText(event.target.value);
+                };
+
+                function resetInputText() {
+                    setInputText("");
+                };
+
+                function setExampleText() {
+                    setInputText("This is an example text");
+                }
+
+                return (
+                    <div>
+                        <input type="text" placeholder="Type something" value={inputText} onChange={saveInputText} />
+                        <button onClick={resetInputText}>Reset</button>
+                        <button onClick={setExampleText}>Example</button>
+                        <p>You typed: {inputText}</p>
+                    </div>
+                )
+            };
+
+            function App() {
+                const [globalNumClicks, setGlobalNumClicks] = React.useState(0);
+                return (
+                    <>
+                        <h3>Exercise buttons</h3>
+                        <ButtonForClicks/>
+                        <ButtonForClicksWithMemory/>
+                        <GlobalButton globalNumClicks={globalNumClicks} setGlobalNumClicks={setGlobalNumClicks} />
+                        <GlobalButton globalNumClicks={globalNumClicks} setGlobalNumClicks={setGlobalNumClicks} />
+                        <ResetButton setGlobalNumClicks={setGlobalNumClicks} />
+                        <TypeAndSeeDiv/>
+                    </>
+                )
+            };
+
+            const container = document.querySelector('.js-container');
+            const root = ReactDOM.createRoot(container);
+            root.render(<App/>);
+        </script>
+    </body>
+</html>

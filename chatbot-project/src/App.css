@@ -1,0 +1,40 @@
+.js-chat-message-left {
+    display: flex;
+    flex-direction: row;
+    justify-content: left;
+    align-items: center;
+}
+
+.js-chat-message-right {
+    display: flex;
+    flex-direction: row;
+    justify-content: right;
+    align-items: center;
+}
+
+.js-chat-message-text {
+    margin: 1px;
+    padding: 10px;
+    border: none;
+    color: black;
+    background-color: #ededed;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.js-chat-message-img {
+    margin: 1px;
+    padding: 10px;
+    width: 50px;
+    height: 50px;
+}
+
+.app-container {
+    max-width: 60%;
+    margin-left: auto;
+    margin-right: auto;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
