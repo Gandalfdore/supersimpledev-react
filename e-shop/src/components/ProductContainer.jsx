@@ -1,17 +1,4 @@
 import './ProductContainer.css'
-import PropTypes from 'prop-types'
-
-ProductContainer.propTypes = {
-    product: PropTypes.shape({
-        image: PropTypes.string,
-        name: PropTypes.string,
-        rating: PropTypes.shape({
-            stars: PropTypes.number,
-            count: PropTypes.number
-        }),
-        priceCents: PropTypes.number
-    })
-}
 
 function ScoresToStars(stars) {
     return (
