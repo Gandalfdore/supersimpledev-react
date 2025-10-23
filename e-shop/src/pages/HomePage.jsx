@@ -4,20 +4,13 @@ import './HomePage.css'
 import { Header } from '../components/Header'
 import { ProductContainer } from '../components/ProductContainer'
 
-export function HomePage() {
+export function HomePage({cartItemsData, setCartItemsData}) {
     const [productsData, setProductsData] = useState([]);
-    const [cartItemsData, setCartItemsData] = useState([]);
 
     useEffect(() => {
         axios.get('/api/products')
             .then(response => {
                 setProductsData(response.data);
-            })
-
-        axios.get('/api/cart-items')
-            .then(response => {
-                setCartItemsData(response.data);
-                console.log(cartItemsData);
             })
     }, []);
 
