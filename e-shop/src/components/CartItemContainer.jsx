@@ -17,11 +17,15 @@ export function CartItemContainer({ item }) {
     // Compute it directly (no separate state needed)
     const chosenDeliveryOption = defaultDeliveryOptions.find(option => option.id === chosenDeliveryOptionID);
 
-    console.log(chosenDeliveryOption);
+    if (!chosenDeliveryOption) {
+        return <div>Loading...</div>;
+      }
+
     return (
+        <>
         <div className="cart-item-container">
             <div className="delivery-date">
-                Delivery date: {chosenDeliveryOption ? dayjs(chosenDeliveryOption.estimatedDeliveryTimeMs).format('dddd, MMMM D') : 'Loading...'}
+                Delivery date: {dayjs(chosenDeliveryOption.estimatedDeliveryTimeMs).format('dddd, MMMM D')}
             </div>
 
             <div className="cart-item-details-grid">
@@ -75,5 +79,6 @@ export function CartItemContainer({ item }) {
                 </div>
             </div>
         </div>
+        </>
     )
 }

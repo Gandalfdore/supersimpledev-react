@@ -4,7 +4,7 @@ import './HomePage.css'
 import { Header } from '../components/Header'
 import { ProductContainer } from '../components/ProductContainer'
 
-export function HomePage({cartItemsData, setCartItemsData}) {
+export function HomePage({cartItemsData}) {
     const [productsData, setProductsData] = useState([]);
 
     useEffect(() => {
