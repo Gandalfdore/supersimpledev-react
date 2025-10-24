@@ -16,7 +16,7 @@ export function CheckoutPage({cartItemsData, setCartItemsData}) {
                     <div className="order-summary">
                         {cartItemsData.map(item => {
                             return (
-                                <CartItemContainer key={item.productId} item={item} />
+                                <CartItemContainer key={item.productId} item={item} setCartItemsData={setCartItemsData} />
                             )
                         })}
                     </div>
