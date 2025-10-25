@@ -21,9 +21,9 @@ function App() {
 
   return (
     <Routes>
-      <Route index element={<HomePage cartItemsData={cartItemsData} setCartItemsData={setCartItemsData} />} />
-      <Route path="/checkout" element={<CheckoutPage cartItemsData={cartItemsData} setCartItemsData={setCartItemsData} />} />
-      <Route path="/orders" element={<OrdersPage />} />
+      <Route index element={<HomePage cartItemsData={cartItemsData} />} />
+      <Route path="/checkout" element={<CheckoutPage cartItemsData={cartItemsData} />} />
+      <Route path="/orders" element={<OrdersPage cartItemsData={cartItemsData} />} />
       <Route path="/tracking" element={<TrackingPage />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
