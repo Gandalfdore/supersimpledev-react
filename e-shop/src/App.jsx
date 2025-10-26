@@ -1,10 +1,10 @@
 import './App.css'
 import { Routes, Route } from 'react-router'
-import { HomePage } from './pages/HomePage'
+import { HomePage } from './pages/homepage/HomePage'
 import { CheckoutPage } from './pages/checkout/CheckoutPage'
-import { OrdersPage } from './pages/OrdersPage'
-import { TrackingPage } from './pages/TrackingPage'
-import { PageNotFound } from './pages/PageNotFound'
+import { OrdersPage } from './pages/orderspage/OrdersPage'
+import { TrackingPage } from './pages/trackingpage/TrackingPage'
+import { PageNotFound } from './pages/pagenotfound/PageNotFound'
 import axios from 'axios'
 import { useEffect, useState } from 'react'
 
@@ -24,7 +24,7 @@ function App() {
       <Route index element={<HomePage cartItemsData={cartItemsData} />} />
       <Route path="/checkout" element={<CheckoutPage cartItemsData={cartItemsData} />} />
       <Route path="/orders" element={<OrdersPage cartItemsData={cartItemsData} />} />
-      <Route path="/tracking" element={<TrackingPage />} />
+      <Route path="/tracking" element={<TrackingPage cartItemsData={cartItemsData} />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   )

@@ -1,8 +1,8 @@
 import axios from 'axios'
 import { useEffect, useState } from 'react'
 import './HomePage.css'
-import { Header } from '../components/Header'
-import { ProductContainer } from '../components/ProductContainer'
+import { Header } from '../../components/Header'
+import { ProductContainer } from './ProductContainer'
 
 export function HomePage({cartItemsData}) {
     const [productsData, setProductsData] = useState([]);

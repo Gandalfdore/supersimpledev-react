@@ -1,14 +1,14 @@
 import './TrackingPage.css'
-import { Header } from '../components/Header'
+import { Header } from '../../components/Header'
 import { Link } from 'react-router'
 
-export function TrackingPage() {
+export function TrackingPage({cartItemsData}) {
     return (
         <>
         <title>Tracking</title>
         <link rel="icon" type="image/png" href="/checkout-favicon.png" />
 
-            <Header />
+            <Header cartItemsData={cartItemsData} />
 
             <div className="tracking-page">
                 <div className="order-tracking">

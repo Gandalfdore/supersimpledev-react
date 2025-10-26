@@ -1,7 +1,7 @@
 import './CheckoutPage.css'
 import { CheckoutHeader } from './CheckoutHeader'
-import { CartItemContainer } from '../../components/CartItemContainer'
-import { PaymentSummary } from '../../components/PaymentSummary'
+import { CartItemContainer } from './CartItemContainer'
+import { PaymentSummary } from './PaymentSummary'
 
 export function CheckoutPage({cartItemsData}) {
     return (
