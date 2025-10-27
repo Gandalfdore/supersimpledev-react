@@ -8,14 +8,31 @@ import dayjs from 'dayjs';
 
 export function OrdersPage({ cartItemsData }) {
     const [ordersData, setOrdersData] = useState([]);
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
         const getOrdersData = async () => {
-        const response = await axios.get('/api/orders?expand=products')
-        setOrdersData(response.data);
+            try {
+                setIsLoading(true);
+                const response = await axios.get('/api/orders?expand=products')
+                setOrdersData(response.data);
+            } catch (error) {
+                setError(error);
+            } finally {
+                setIsLoading(false);
+            }
         };
         getOrdersData();
     }, []);
+
+    if (isLoading) {
+        return <div>Loading...</div>;
+    }
+
+    if (error) {
+        return <div>Error: {error.message}</div>;
+    }
 
     return (
         <>
@@ -75,7 +92,7 @@ export function OrdersPage({ cartItemsData }) {
                                             </div>
 
                                             <div className="product-actions">
-                                                <Link to="/tracking">
+                                                <Link to={`/tracking/${order.id}/${product.productId}`}>
                                                     <button className="track-package-button button-secondary">
                                                         Track package
                                                     </button>
