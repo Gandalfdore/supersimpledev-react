@@ -4,7 +4,7 @@ import './HomePage.css'
 import { Header } from '../../components/Header'
 import { ProductContainer } from './ProductContainer'
 
-export function HomePage({cartItemsData}) {
+export function HomePage({cartItemsData, loadCartItemsData}) {
     const [productsData, setProductsData] = useState([]);
 
     useEffect(() => {
@@ -25,7 +25,7 @@ export function HomePage({cartItemsData}) {
                 <div className="products-grid">
                     {productsData.map((product) => {
                         return (
-                            <ProductContainer key={product.id} product={product}/>
+                            <ProductContainer key={product.id} product={product} loadCartItemsData={loadCartItemsData}/>
                         )
                     })}
                 </div>

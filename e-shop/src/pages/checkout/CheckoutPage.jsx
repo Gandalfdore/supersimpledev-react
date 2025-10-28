@@ -3,7 +3,7 @@ import { CheckoutHeader } from './CheckoutHeader'
 import { CartItemContainer } from './CartItemContainer'
 import { PaymentSummary } from './PaymentSummary'
 
-export function CheckoutPage({cartItemsData}) {
+export function CheckoutPage({cartItemsData, loadCartItemsData}) {
     return (
         <>
         <title>Checkout</title>
@@ -16,11 +16,11 @@ export function CheckoutPage({cartItemsData}) {
                 <div className="checkout-grid">
                     <div className="order-summary">
                         {cartItemsData.map(item => {
-                            return (<CartItemContainer key={item.productId} item={item} />)
+                            return (<CartItemContainer key={item.productId} item={item} loadCartItemsData={loadCartItemsData} />)
                         })}
                     </div>
 
-                    <PaymentSummary />
+                    <PaymentSummary loadCartItemsData={loadCartItemsData} />
                 </div>
             </div>
         </>

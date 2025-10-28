@@ -1,17 +1,19 @@
 import './PaymentSummary.css'
 import axios from 'axios'
+
 import { useState, useEffect } from 'react'
 
-export function PaymentSummary() {
+export function PaymentSummary({loadCartItemsData}) {
 
     const [paymentSummaryData, setPaymentSummaryData] = useState(null);
 
     useEffect(() => {
-        axios.get('/api/payment-summary')
-            .then(response => {
-                setPaymentSummaryData(response.data);
-            })
-    }, []);
+        const getPaymentSummaryData = async () => {
+            const response = await axios.get('/api/payment-summary');
+            setPaymentSummaryData(response.data);
+        }
+        getPaymentSummaryData();
+    }, [loadCartItemsData]);
 
     if (!paymentSummaryData) {
         return <div>Loading...</div>;

@@ -1,11 +1,24 @@
 import './ProductContainer.css'
+import { useState } from 'react'
+import axios from 'axios'
 
 function ScoresToStars(stars) {
     return (
         <img className="product-rating-stars" src={`images/ratings/rating-${String(stars.score * 10)}.png`} />
-)};
+    )
+};
 
-export function ProductContainer({product}) {
+export function ProductContainer({ product, loadCartItemsData }) {
+    const [quantity, setQuantity] = useState(1);
+
+    const addToCart = async (productId, quantity) => {
+        await axios.post('/api/cart-items', {
+            productId: productId,
+            quantity: quantity
+        });
+        await loadCartItemsData();
+    };
+
     return (
         <div className="product-container">
             <div className="product-image-container">
@@ -29,7 +42,7 @@ export function ProductContainer({product}) {
             </div>
 
             <div className="product-quantity-container">
-                <select>
+                <select value={quantity} onChange={(event) => setQuantity(Number(event.target.value))}>
                     <option value="1">1</option>
                     <option value="2">2</option>
                     <option value="3">3</option>
@@ -50,7 +63,7 @@ export function ProductContainer({product}) {
                 Added
             </div>
 
-            <button className="add-to-cart-button button-primary">
+            <button className="add-to-cart-button button-primary" onClick={() => addToCart(product.id, quantity)}>
                 Add to Cart
             </button>
         </div>

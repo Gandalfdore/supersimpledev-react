@@ -12,18 +12,19 @@ function App() {
 
   const [cartItemsData, setCartItemsData] = useState([]);
 
+  const loadCartItemsData = async () => {
+    const response = await axios.get('/api/cart-items?expand=product')
+    setCartItemsData(response.data);
+  }
+
   useEffect(() => {
-    const getCartItemsData = async () => {
-      const response = await axios.get('/api/cart-items?expand=product')
-      setCartItemsData(response.data);
-    }
-    getCartItemsData();
+    loadCartItemsData();
   }, []);
 
   return (
     <Routes>
-      <Route index element={<HomePage cartItemsData={cartItemsData} />} />
-      <Route path="/checkout" element={<CheckoutPage cartItemsData={cartItemsData} />} />
+      <Route index element={<HomePage cartItemsData={cartItemsData} loadCartItemsData={loadCartItemsData} />} />
+      <Route path="/checkout" element={<CheckoutPage cartItemsData={cartItemsData} loadCartItemsData={loadCartItemsData} />} />
       <Route path="/orders" element={<OrdersPage cartItemsData={cartItemsData} />} />
       <Route path="/tracking/:orderId/:productId" element={<TrackingPage cartItemsData={cartItemsData} />} />
       <Route path="*" element={<PageNotFound cartItemsData={cartItemsData} />} />

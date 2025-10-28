@@ -3,9 +3,24 @@ import axios from 'axios'
 import { useState, useEffect } from 'react'
 import dayjs from 'dayjs'
 
-export function CartItemContainer({ item }) {
+export function CartItemContainer({ item, loadCartItemsData }) {
     const [defaultDeliveryOptions, setDefaultDeliveryOptions] = useState([]);
     const [chosenDeliveryOptionID, setChosenDeliveryOptionID] = useState(item.deliveryOptionId);
+
+    const updateQuantity = async () => {
+        await axios.put(`/api/cart-items/${item.product.id}`, { quantity: item.quantity + 1 });
+        await loadCartItemsData();
+    };
+
+    const deleteCartItem = async () => {
+        await axios.delete(`/api/cart-items/${item.product.id}`);
+        await loadCartItemsData();
+    };
+
+    const updateDeliveryOption = async (deliveryOptionId) => {
+        await axios.put(`/api/cart-items/${item.product.id}`, { deliveryOptionId: deliveryOptionId });
+        await loadCartItemsData();
+    };
 
     useEffect(() => {
         axios.get('/api/delivery-options?expand=estimatedDeliveryTime')
@@ -41,12 +56,12 @@ export function CartItemContainer({ item }) {
                     </div>
                     <div className="product-quantity">
                         <span>
-                            Quantity: <span className="quantity-label">2</span>
+                            Quantity: <span className="quantity-label">{item.quantity}</span>
                         </span>
-                        <span className="update-quantity-link link-primary">
+                        <span className="update-quantity-link link-primary" onClick={() => updateQuantity()}>
                             Update
                         </span>
-                        <span className="delete-quantity-link link-primary">
+                        <span className="delete-quantity-link link-primary" onClick={() => deleteCartItem()}>
                             Delete
                         </span>
                     </div>
@@ -62,7 +77,10 @@ export function CartItemContainer({ item }) {
                             <div className="delivery-option" key={option.id}>
                                 <input type="radio" 
                                     checked={chosenDeliveryOptionID === option.id}
-                                    onChange={() => setChosenDeliveryOptionID(option.id)}
+                                    onChange={() => {
+                                        setChosenDeliveryOptionID(option.id); 
+                                        updateDeliveryOption(option.id);
+                                    }}
                                     className="delivery-option-input"
                                     name={`delivery-option-${item.product.id}`} />
                                 <div>
