@@ -10,7 +10,7 @@ export function OrdersPage({ cartItemsData }) {
     const [ordersData, setOrdersData] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState(null);
-
+    
     useEffect(() => {
         const getOrdersData = async () => {
             try {

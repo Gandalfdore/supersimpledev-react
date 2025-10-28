@@ -20,7 +20,7 @@ export function CheckoutPage({cartItemsData, loadCartItemsData}) {
                         })}
                     </div>
 
-                    <PaymentSummary loadCartItemsData={loadCartItemsData} />
+                    <PaymentSummary cartItemsData={cartItemsData} loadCartItemsData={loadCartItemsData} />
                 </div>
             </div>
         </>
