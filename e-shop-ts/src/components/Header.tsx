@@ -5,7 +5,15 @@ import mobileLogo from '../assets/images/mobile-logo-white.png'
 import searchIcon from '../assets/images/icons/search-icon.png'
 import cartIcon from '../assets/images/icons/cart-icon.png'
 
-export function Header({cartItemsData}) {
+type HeaderProps = {
+    cartItemsData: {
+        productId: string;
+        quantity: number;
+        deliveryOptionId: string;
+    }[];
+};
+
+export function Header({cartItemsData}: HeaderProps) {
 
     const numItemsInCart = cartItemsData.reduce((acc, item) => acc + item.quantity, 0);
 

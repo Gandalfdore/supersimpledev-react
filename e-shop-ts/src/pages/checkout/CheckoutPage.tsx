@@ -3,7 +3,21 @@ import { CheckoutHeader } from './CheckoutHeader'
 import { CartItemContainer } from './CartItemContainer'
 import { PaymentSummary } from './PaymentSummary'
 
-export function CheckoutPage({cartItemsData, loadCartItemsData}) {
+type CheckoutPageProps = {
+    cartItemsData: {
+        product: {
+            productId: string;
+            image: string;
+            name: string;
+            priceCents: number;
+        };
+        quantity: number;
+        deliveryOptionId: string;
+    }[];
+    loadCartItemsData: () => Promise<void>;
+};
+
+export function CheckoutPage({cartItemsData, loadCartItemsData}: CheckoutPageProps) {
     return (
         <>
         <title>Checkout</title>

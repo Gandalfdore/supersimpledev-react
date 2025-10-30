@@ -3,8 +3,28 @@ import axios from 'axios'
 import { useState, useEffect } from 'react'
 import dayjs from 'dayjs'
 
-export function CartItemContainer({ item, loadCartItemsData }) {
-    const [defaultDeliveryOptions, setDefaultDeliveryOptions] = useState([]);
+type DeliveryOption = {
+    id: string;
+    estimatedDeliveryTimeMs: number;
+    priceCents: number;
+};
+
+type CartItemContainerProps = {
+    item: {
+        product: {
+            id: string;
+            image: string;
+            name: string;
+            priceCents: number;
+        };
+        quantity: number;
+        deliveryOptionId: string;
+    };
+    loadCartItemsData: () => Promise<void>;
+};
+
+export function CartItemContainer({ item, loadCartItemsData }: CartItemContainerProps) {
+    const [defaultDeliveryOptions, setDefaultDeliveryOptions] = useState<DeliveryOption[]>([]);
     const [chosenDeliveryOptionID, setChosenDeliveryOptionID] = useState(item.deliveryOptionId);
 
     const updateQuantity = async () => {
@@ -17,7 +37,7 @@ export function CartItemContainer({ item, loadCartItemsData }) {
         await loadCartItemsData();
     };
 
-    const updateDeliveryOption = async (deliveryOptionId) => {
+    const updateDeliveryOption = async (deliveryOptionId: string) => {
         await axios.put(`/api/cart-items/${item.product.id}`, { deliveryOptionId: deliveryOptionId });
         await loadCartItemsData();
     };
@@ -30,7 +50,7 @@ export function CartItemContainer({ item, loadCartItemsData }) {
     }, []);
 
     // Compute it directly (no separate state needed)
-    const chosenDeliveryOption = defaultDeliveryOptions.find(option => option.id === chosenDeliveryOptionID);
+    const chosenDeliveryOption = defaultDeliveryOptions.find((option: { id: string; estimatedDeliveryTimeMs: number; }) => option.id === chosenDeliveryOptionID);
 
     if (!chosenDeliveryOption) {
         return <div>Loading...</div>;
@@ -72,7 +92,7 @@ export function CartItemContainer({ item, loadCartItemsData }) {
                         Choose a delivery option:
                     </div>
                     {defaultDeliveryOptions.map(option => {
-                        let priceString = option.priceCents === 0 ? "FREE Shipping" : `$${(option.priceCents / 100).toFixed(2)}`;
+                        const priceString = option.priceCents === 0 ? "FREE Shipping" : `$${(option.priceCents / 100).toFixed(2)}`;
                         return (
                             <div className="delivery-option" key={option.id}>
                                 <input type="radio" 
